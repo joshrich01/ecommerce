@@ -1,0 +1,10 @@
+{% extends 'store/base.html' %}
+{% block title %}Payment Successful{% endblock %}
+{% block content %}
+<div class="container text-center py-5">
+  <h2>🎉 Payment Successful!</h2>
+  <p>Thank you for your purchase, {{ user.username }}.</p>
+  <a href="{% url 'profile' %}" class="btn btn-primary">View Order History</a>
+  <a href="{% url 'home' %}" class="btn">Continue Shopping</a>
+</div>
+{% endblock %}

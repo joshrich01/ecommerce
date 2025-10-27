@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}E-Shop{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'store/style.css' %}">
+    <link rel="icon" href="{% static 'store/favicon.png' %}">
+</head>
+<body>
+
+   <!-- Navbar -->
+<nav class="navbar fixed-top">
+    <div class="logo">
+        <a href="{% url 'home' %}">E-Shop</a>
+    </div>
+
+    <form action="{% url 'home' %}" method="get" class="search-bar">
+        <input type="text" name="q" placeholder="Search products..." value="{{ query|default:'' }}">
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="nav-links">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'cart' %}">🛒 Cart</a>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'profile' %}">Profile</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'signup' %}">Signup</a>
+        {% endif %}
+    </div>
+</nav>
+
+<!-- Main Page Content -->
+<main class="main-content">
+    {% block content %}{% endblock %}
+</main>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <p>&copy; {{ year|default:2025 }} E-Shop. All rights reserved.</p>
+        <p>Designed & built by MyShop Group</p>
+    </div>
+</footer>
+
+<!-- Stripe Script (Optional) -->
+{% if stripe_pub_key %}
+<script src="https://js.stripe.com/v3/"></script>
+{% endif %}
+
+</body>
+</html>

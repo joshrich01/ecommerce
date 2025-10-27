@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Environments
+env/
+venv/
+.venv/
+.env
+
+# DB / media / static files
+db.sqlite3
+media/
+staticfiles/
+static/        # if you build collectstatic into static/
+*.log
+
+# IDE/editor
+.vscode/
+.idea/
+*.sublime-workspace
+
+# OS
+Thumbs.db
+.DS_Store

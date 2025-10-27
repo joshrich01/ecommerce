@@ -1,0 +1,9 @@
+{% extends 'store/base.html' %}
+{% block title %}Payment Cancelled{% endblock %}
+{% block content %}
+<div class="container text-center py-5">
+  <h2>⚠️ Payment Cancelled</h2>
+  <p>Your payment was cancelled or failed. Don’t worry — you can try again below.</p>
+  <a href="{% url 'cart' %}" class="btn btn-primary">Return to Cart</a>
+</div>
+{% endblock %}
